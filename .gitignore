@@ -1,0 +1,11 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Office temp files
+~$*.xlsx
+~$*.docx
+~$*.pptx
+
+# Temp
+*.tmp
