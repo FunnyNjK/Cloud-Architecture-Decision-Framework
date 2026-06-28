@@ -16,6 +16,23 @@ The diagram should show a practical Azure startup architecture using managed ser
 
 ---
 
+## Architecture Overview (Condensed Intent)
+
+Construct a 6-layer architecture:
+
+- **Layer 1 (User Access)**: Users -> Azure DNS -> Azure Front Door/CDN -> Azure Static Web Apps (Marketing) -> Microsoft Entra External ID
+- **Layer 2 (Application)**: Entra External ID authenticates Business and Admin dashboards -> both call Azure Container Apps (API/BFF)
+- **Layer 3 (Backend)**: API/BFF -> Azure Container Apps Business Services -> Azure Service Bus with asynchronous dashed return
+- **Layer 4 (Data)**: Business Services -> Azure Database for PostgreSQL, Azure Blob Storage, and Audit Logs
+- **Layer 5 (External Services)**: Single grouped services box (Stripe, Postmark, Lulu, RunPod)
+- **Layer 6 (Operations)**: Azure Monitor/Application Insights + Azure Key Vault with dashed monitoring feeds
+
+Dashed lines must be used **only** for:
+- Asynchronous job processing
+- Monitoring feeds
+
+---
+
 ## Layer 1 — User Access
 
 Create a panel labeled:

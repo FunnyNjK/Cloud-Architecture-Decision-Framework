@@ -16,6 +16,23 @@ This diagram represents a simple, vendor-neutral SaaS architecture using common 
 
 ---
 
+## Architecture Overview (Condensed Intent)
+
+Construct a 6-layer architecture:
+
+- **Layer 1 (User Access)**: Users -> DNS Service -> CDN -> Marketing Website -> Authentication
+- **Layer 2 (Application)**: Authentication feeds Business and Admin dashboards -> both call Application API/BFF
+- **Layer 3 (Backend)**: API/BFF -> Business Services -> Job Queue with asynchronous dashed return
+- **Layer 4 (Data)**: Business Services -> Relational Database/PostgreSQL, Object Storage, and Application Audit Logs
+- **Layer 5 (External Services)**: Single grouped services box (Stripe, Postmark, Lulu, RunPod)
+- **Layer 6 (Operations)**: Monitoring + Secrets Management with dashed monitoring feeds
+
+Dashed lines must be used **only** for:
+- Asynchronous job processing
+- Monitoring feeds
+
+---
+
 ## Layer 1 — User Access
 
 Create a panel labeled:
